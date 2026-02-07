@@ -1,0 +1,51 @@
+produtos = []
+
+def adicionar_produto():
+    nome = input("Digite o nome do produto: ")
+    preco = float(input("Digite o preço do produto: "))
+    produto = {"nome": nome, "preco": preco}
+    produtos.append(produto)
+    print(f"Produto '{nome}' adicionado com sucesso!\n")
+
+def listar_produtos():
+    if not produtos:
+        print("Nenhum produto cadastrado.\n")
+    else:
+        print("Lista de produtos:")
+        for p in produtos:
+            print(f"- {p['nome']} (R$ {p['preco']:.2f})")
+        print()
+
+def filtrar_produtos_caros():
+    caros = [p for p in produtos if p["preco"] > 100]
+    if not caros:
+        print("Nenhum produto caro encontrado.\n")
+    else:
+        print("Produtos caros (preço > 100):")
+        for p in caros:
+            print(f"- {p['nome']} (R$ {p['preco']:.2f})")
+        print()
+
+def menu():
+    while True:
+        print("=== Sistema de Cadastro de Produtos ===")
+        print("1 - Adicionar produto")
+        print("2 - Listar produtos")
+        print("3 - Filtrar produtos caros (preço > 100)")
+        print("0 - Sair")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == "1":
+            adicionar_produto()
+        elif opcao == "2":
+            listar_produtos()
+        elif opcao == "3":
+            filtrar_produtos_caros()
+        elif opcao == "0":
+            print("Encerrando o sistema. Até logo!")
+            break
+        else:
+            print("Opção inválida. Tente novamente.\n")
+
+menu()
